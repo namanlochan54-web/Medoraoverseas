@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medora Overseas | Premium Abroad Education Consultancy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --blue: #002B5B;
+            --gold: #D4AF37;
+            --light-gold: #f1e5ac;
+            --white: #ffffff;
+            --text: #333333;
+            --bg-light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* Utility Classes */
+        .container { width: 85%; margin: auto; max-width: 1200px; }
+        .section-padding { padding: 80px 0; }
+        .heading { text-align: center; margin-bottom: 50px; }
+        .heading h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--blue); position: relative; padding-bottom: 15px; }
+        .heading h2::after { content: ''; width: 80px; height: 3px; background: var(--gold); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        /* Navigation */
+        header {
+            background: var(--blue);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 25px; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 500; transition: 0.3s; font-size: 14px; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,43,91,0.8), rgba(0,43,91,0.8)), url('https://images.unsplash.com/photo-1523050853064-95ef481cc2ee?auto=format&fit=crop&q=80&w=1500') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; font-weight: 300; }
+        .btn { padding: 12px 35px; background: var(--gold); color: var(--blue); text-decoration: none; font-weight: 600; border-radius: 5px; transition: 0.3s; border: 2px solid var(--gold); }
+        .btn:hover { background: transparent; color: var(--gold); }
+
+        /* Countries Section */
+        .countries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .country-card { 
+            position: relative; overflow: hidden; border-radius: 10px; height: 300px; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .country-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .country-card:hover img { transform: scale(1.1); }
+        .country-overlay { 
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; 
+            background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white;
+        }
+        .country-overlay h3 { font-size: 1.5rem; color: var(--gold); }
+
+        /* Universities Section */
+        .uni-bg { background-color: var(--bg-light); }
+        .uni-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .uni-item { 
+            background: var(--white); padding: 25px; border-radius: 8px; border-left: 5px solid var(--gold);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); transition: 0.3s;
+        }
+        .uni-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .uni-item h4 { color: var(--blue); font-size: 1.1rem; margin-bottom: 5px; }
+        .uni-item p { font-size: 0.9rem; color: #666; }
+
+        /* Why Trusted Section */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; text-align: center; }
+        .feature-box i { font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .feature-box h3 { margin-bottom: 15px; color: var(--blue); }
+
+        /* Contact Section */
+        .contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-form input, .contact-form textarea { 
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 5px;
+        }
+        .contact-info div { display: flex; align-items: center; margin-bottom: 20px; }
+        .contact-info i { font-size: 1.5rem; color: var(--gold); margin-right: 15px; }
+
+        /* Footer */
+        footer { background: var(--blue); color: #ccc; padding: 40px 0; text-align: center; }
+        footer p { font-size: 14px; }
+
+        @media (max-width: 768px) {
+            .contact-content { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Medora Overseas</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#countries">Top Countries</a></li>
+                    <li><a href="#universities">Universities</a></li>
+                    <li><a href="#about">Why Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Elevate Your Medical Career Globally</h1>
+            <p>Expert Guidance for MBBS Abroad with Medora Overseas. Premium Consultancy for Future Doctors.</p>
+            <a href="#contact" class="btn">Get Free Counselling</a>
+        </div>
+    </section>
+
+    <!-- Top Countries Section -->
+    <section class="section-padding" id="countries">
+        <div class="container">
+            <div class="heading">
+                <h2>Top Countries for MBBS Abroad</h2>
+            </div>
+            <div class="countries-grid">
+                <!-- Russia -->
+                <div class="country-card">
+                    <img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&q=80&w=600" alt="Russia">
+                    <div class="country-overlay">
+                        <h3>Russia</h3>
+                        <p>Red Square, Moscow</p>
+                    </div>
+                </div>
+                <!-- Uzbekistan -->
+                <div class="country-card">
+                    <img src="https://images.unsplash.com/photo-1528644491124-2f7c8f0db9b1?auto=format&fit=crop&q=80&w=600" alt="Uzbekistan">
+                    <div class="country-overlay">
+                        <h3>Uzbekistan</h3>
+                        <p>Registan Square</p>
+                    </div>
+                </div>
+                <!-- Georgia -->
+                <div class="country-card">
+                    <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&q=80&w=600" alt="Georgia">
+                    <div class="country-overlay">
+                        <h3>Georgia</h3>
+                        <p>Holy Trinity Cathedral</p>
+                    </div>
+                </div>
+                <!-- Kyrgyzstan -->
+                <div class="country-card">
+                    <img src="https://images.unsplash.com/photo-1569531191131-717a76c449f8?auto=format&fit=crop&q=80&w=600" alt="Kyrgyzstan">
+                    <div class="country-overlay">
+                        <h3>Kyrgyzstan</h3>
+                        <p>Ala-Too Square</p>
+                    </div>
+                </div>
+                <!-- Kazakhstan -->
+                <div class="country-card">
+                    <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&q=80&w=600" alt="Kazakhstan">
+                    <div class="country-overlay">
+                        <h3>Kazakhstan</h3>
+                        <p>Bayterek Tower</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Universities Section -->
+    <section class="section-padding uni-bg" id="universities">
+        <div class="container">
+            <div class="heading">
+                <h2>Top Preferred Universities</h2>
+            </div>
+            <div class="uni-list">
+                <div class="uni-item"><h4>MEPHI (Moscow)</h4><p>Global leader in Nuclear Medicine & Diagnostics.</p></div>
+                <div class="uni-item"><h4>Tambov State University</h4><p>High preference for Indian students & rich heritage.</p></div>
+                <div class="uni-item"><h4>Ivanovo State Medical University</h4><p>Renowned for clinical exposure near Moscow.</p></div>
+                <div class="uni-item"><h4>Kabardino Balkarian University</h4><p>Affordable fees with high-quality infrastructure.</p></div>
+                <div class="uni-item"><h4>Far Eastern Federal University</h4><p>Modern campus located in Vladivostok.</p></div>
+                <div class="uni-item"><h4>Yaroslavl State Medical University</h4><p>Leading regional center for biomedical research.</p></div>
+                <div class="uni-item"><h4>North Western State Medical University</h4><p>Located in the heart of St. Petersburg.</p></div>
+                <div class="uni-item"><h4>Bashkir State Medical University</h4><p>One of the largest medico-scientific centers.</p></div>
+                <div class="uni-item"><h4>Kazan State Medical University</h4><p>A 200-year-old prestigious institution.</p></div>
+                <div class="uni-item"><h4>Orenburg State Medical University</h4><p>Consistently high FMGE passing results.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="heading">
+                <h2>Why Medora Overseas is Trusted?</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Expert Guidance</h3>
+                    <p>Our counselors are experts in international medical admissions and university selection.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h3>Transparency</h3>
+                    <p>Zero hidden charges. Transparent fee structures for tuition, hostel, and processing.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-university"></i>
+                    <h3>NMC Approved</h3>
+                    <p>We only represent universities listed with WHO and approved by the NMC (India).</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-plane-arrival"></i>
+                    <h3>Post-Arrival Support</h3>
+                    <p>From airport pickup to hostel allotment, we stay with you until you settle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-padding uni-bg" id="contact">
+        <div class="container">
+            <div class="heading">
+                <h2>Connect With Us</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="text" placeholder="Phone Number" required>
+                        <textarea rows="5" placeholder="Which country are you interested in?"></textarea>
+                        <button type="submit" class="btn" style="width: 100%; cursor: pointer;">Send Inquiry</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p style="margin-bottom: 25px;">Ready to start your journey? Contact our experts today for a free profile evaluation.</p>
+                    <div><i class="fas fa-phone-alt"></i><span>+91 12345 67890</span></div>
+                    <div><i class="fas fa-envelope"></i><span>info@medoraoverseas.com</span></div>
+                    <div><i class="fas fa-map-marker-alt"></i><span>Head Office: Delhi, India</span></div>
+                    <div style="margin-top: 20px;">
+                        <a href="#" style="color: var(--blue); margin-right: 15px; font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: var(--blue); margin-right: 15px; font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: var(--blue); margin-right: 15px; font-size: 1.5rem;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Medora Overseas. All Rights Reserved. Empowering Medical Aspirants Globally.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
